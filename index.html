@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title id="pageTitle">Mohamed Shiras — Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0d0d;--surface:#141414;--card:#1a1a1a;--border:#282828;
+  --ink:#f0ece4;--muted:#6b6760;--accent:#e8a020;--accent2:#c8502a;
+  --grad:linear-gradient(135deg,#e8a020,#c8502a);
+  --success:#2ecc71;--danger:#e74c3c;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ── CURSOR ── */
+.cursor{width:9px;height:9px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s}
+.cursor-ring{width:34px;height:34px;border:1px solid rgba(232,160,32,.45);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:600;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5vw;background:rgba(13,13,13,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ink)}
+.nav-logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-right{display:flex;gap:.7rem;align-items:center}
+.nav-order-btn{background:var(--grad);color:#fff;border:none;padding:.48rem 1.1rem;font-family:'Outfit',sans-serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:opacity .2s}
+.nav-order-btn:hover{opacity:.82}
+.nav-admin-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:.46rem 1rem;font-family:'Outfit',sans-serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s}
+.nav-admin-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 5vw;padding-top:70px;gap:4rem;position:relative;overflow:hidden}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(232,160,32,.09) 0%,transparent 70%);top:50%;right:5%;transform:translateY(-50%);pointer-events:none}
+.hero-text{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(232,160,32,.1);border:1px solid rgba(232,160,32,.25);padding:.38rem .95rem;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1.6rem;opacity:0;animation:fadeUp .55s .1s forwards}
+.pulse-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+h1.hero-name{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5.5vw,4.8rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:.5rem;opacity:0;animation:fadeUp .55s .22s forwards}
+h1.hero-name .hl{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-style:italic}
+.hero-tagline{font-size:.85rem;color:var(--muted);margin-bottom:1.6rem;letter-spacing:.04em;opacity:0;animation:fadeUp .55s .34s forwards}
+.hero-desc{font-size:.9rem;color:var(--muted);line-height:1.85;max-width:420px;margin-bottom:2.2rem;opacity:0;animation:fadeUp .55s .46s forwards}
+.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap;opacity:0;animation:fadeUp .55s .58s forwards}
+.btn-grad{background:var(--grad);color:#fff;padding:.78rem 1.6rem;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.5rem;border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:transform .2s,box-shadow .2s}
+.btn-grad:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(232,160,32,.28)}
+.btn-ghost{border:1px solid var(--border);color:var(--ink);padding:.78rem 1.6rem;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.5rem;background:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-socials{display:flex;gap:.7rem;margin-top:1.6rem;flex-wrap:wrap;opacity:0;animation:fadeUp .55s .68s forwards}
+.hero-social-link{display:flex;align-items:center;gap:.45rem;background:var(--card);border:1px solid var(--border);padding:.42rem .9rem;font-size:.7rem;letter-spacing:.06em;color:var(--muted);transition:border-color .2s,color .2s,background .2s}
+.hero-social-link:hover{border-color:var(--accent);color:var(--accent);background:rgba(232,160,32,.06)}
+.hero-social-link svg{width:14px;height:14px;flex-shrink:0}
+
+.hero-visual{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:68vh;opacity:0;animation:fadeIn .9s .3s forwards}
+.hero-card{width:100%;max-width:360px;aspect-ratio:3/4;background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.hero-card-bg{position:absolute;inset:0;background:linear-gradient(155deg,#1e1a14,#0d0d0d)}
+.hero-avatar-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.hero-mono{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-family:'Playfair Display',serif;font-size:8rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:.12;user-select:none}
+.hero-card-info{position:relative;z-index:2;width:100%;padding:1.6rem;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,transparent 100%)}
+.hero-card-name{font-family:'Playfair Display',serif;font-size:1.35rem;margin-bottom:.2rem}
+.hero-card-title{font-size:.66rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+.hero-float{position:absolute;background:var(--card);border:1px solid var(--border);padding:.9rem 1.2rem}
+.hf1{top:8%;left:-13%}.hf2{bottom:10%;right:-15%}
+.hero-float span{display:block;font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--accent);line-height:1}
+.hero-float small{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+
+/* ── MARQUEE ── */
+.mq-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.8rem 0;background:var(--surface)}
+.mq-track{display:flex;white-space:nowrap;animation:marquee 28s linear infinite}
+.mq-track span{display:inline-block;padding:0 1.8rem;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mq-track .dot{color:var(--accent);padding:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── COMMON SECTION ── */
+section{padding:6.5rem 5vw}
+.sec-label{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.7rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:3rem}
+.sec-title em{font-style:italic;color:var(--muted)}
+
+/* ── ABOUT ── */
+#about{border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.about-body{color:var(--muted);line-height:1.88;font-size:.9rem}
+.about-body p+p{margin-top:1rem}
+.about-body strong{color:var(--ink);font-weight:500}
+.about-langs{display:flex;gap:.6rem;margin-top:1.4rem;flex-wrap:wrap}
+.lang-tag{background:var(--card);border:1px solid var(--border);padding:.35rem .8rem;font-size:.68rem;letter-spacing:.06em}
+.lang-tag span{color:var(--accent);font-weight:500}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.stat-box{background:var(--surface);padding:1.6rem 1.8rem;transition:background .2s}
+.stat-box:hover{background:var(--card)}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--accent);line-height:1;margin-bottom:.3rem}
+.stat-lbl{font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+
+/* ── PORTFOLIO ── */
+#work{border-top:1px solid var(--border)}
+.work-filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.filter-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:.38rem .9rem;font-family:'Outfit',sans-serif;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.filter-btn.active,.filter-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(232,160,32,.06)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--border)}
+.p-item{background:var(--bg);overflow:hidden;cursor:pointer;position:relative}
+.p-item:hover .p-thumb-inner{transform:scale(1.05)}
+.p-thumb{width:100%;aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--card)}
+.p-thumb-inner{width:100%;height:100%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.p-thumb-inner img{width:100%;height:100%;object-fit:cover}
+.p-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.5rem;opacity:.2}
+.p-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:1.2rem}
+.p-item:hover .p-overlay{opacity:1}
+.p-meta{padding:1.1rem 1.3rem}
+.p-cat{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.28rem}
+.p-title{font-family:'Playfair Display',serif;font-size:1.08rem;margin-bottom:.32rem}
+.p-tools{font-size:.68rem;color:var(--muted)}
+.p-add-btn{border:2px dashed var(--border);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;cursor:pointer;min-height:240px;color:var(--muted);font-family:'Outfit',sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;transition:all .2s;width:100%}
+.p-add-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(232,160,32,.04)}
+.p-add-btn svg{width:28px;height:28px;opacity:.38;transition:opacity .2s}
+.p-add-btn:hover svg{opacity:1}
+
+/* ── SERVICES ── */
+#services{border-top:1px solid var(--border);background:var(--surface)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--border)}
+.svc-card{background:var(--surface);padding:2rem;transition:background .2s;cursor:default}
+.svc-card:hover{background:var(--card)}
+.svc-icon{font-size:1.8rem;margin-bottom:1rem}
+.svc-name{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.5rem}
+.svc-desc{font-size:.8rem;color:var(--muted);line-height:1.75}
+.svc-price{display:inline-block;margin-top:.9rem;font-size:.72rem;letter-spacing:.1em;color:var(--accent);border:1px solid rgba(232,160,32,.3);padding:.28rem .7rem;text-transform:uppercase}
+.svc-order-btn{display:block;width:100%;margin-top:1rem;background:none;border:1px solid var(--border);color:var(--muted);padding:.55rem;font-family:'Outfit',sans-serif;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.svc-order-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── SKILLS ── */
+#skills{border-top:1px solid var(--border)}
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+.skill-group{margin-bottom:1.8rem}
+.sg-title{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.sb-wrap{margin-bottom:.9rem}
+.sb-head{display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:.38rem}
+.sb-head span:last-child{font-size:.65rem;color:var(--accent)}
+.sb-track{height:2px;background:var(--border);overflow:hidden}
+.sb-fill{height:100%;background:var(--grad);width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.soft-wrap{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.soft-tag{background:var(--card);border:1px solid var(--border);padding:.34rem .8rem;font-size:.66rem;letter-spacing:.06em;color:var(--muted)}
+
+/* ── EXPERIENCE ── */
+#experience{border-top:1px solid var(--border);background:var(--surface)}
+.exp-list{border:1px solid var(--border)}
+.exp-item{padding:1.8rem 2.2rem;border-bottom:1px solid var(--border);transition:background .2s}
+.exp-item:last-child{border-bottom:none}
+.exp-item:hover{background:var(--card)}
+.exp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;margin-bottom:.9rem}
+.exp-role{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.2rem}
+.exp-company{font-size:.75rem;color:var(--accent);letter-spacing:.06em}
+.exp-date{font-size:.65rem;color:var(--muted);text-align:right;white-space:nowrap;flex-shrink:0}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.exp-bullets li{font-size:.84rem;color:var(--muted);padding-left:1rem;position:relative;line-height:1.75}
+.exp-bullets li::before{content:'—';position:absolute;left:0;color:var(--accent);font-size:.65rem;top:.2em}
+
+/* ── EDUCATION ── */
+#education{border-top:1px solid var(--border)}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--border)}
+.edu-card{background:var(--bg);padding:1.6rem;transition:background .2s}
+.edu-card:hover{background:var(--surface)}
+.edu-year{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.edu-deg{font-family:'Playfair Display',serif;font-size:1rem;line-height:1.3;margin-bottom:.35rem}
+.edu-org{font-size:.75rem;color:var(--muted)}
+
+/* ── CONTACT ── */
+#contact{border-top:1px solid var(--border);background:var(--surface);text-align:center}
+#contact .sec-title{max-width:none}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px;background:var(--border);margin-bottom:2.5rem;text-align:left}
+.contact-card{background:var(--surface);padding:1.6rem;transition:background .2s}
+.contact-card:hover{background:var(--card)}
+.contact-icon{font-size:1.3rem;margin-bottom:.7rem}
+.contact-lbl{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.contact-val{font-size:.8rem;color:var(--ink);transition:color .2s;display:block;word-break:break-all}
+.contact-val:hover{color:var(--accent)}
+.social-row{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.social-btn{display:flex;align-items:center;gap:.5rem;padding:.65rem 1.3rem;border:1px solid var(--border);font-size:.76rem;letter-spacing:.06em;color:var(--muted);transition:all .2s;cursor:pointer;background:none;font-family:'Outfit',sans-serif;text-decoration:none}
+.social-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(232,160,32,.06)}
+.social-btn svg{width:16px;height:16px;flex-shrink:0}
+.social-btn.whatsapp:hover{border-color:#25D366;color:#25D366;background:rgba(37,211,102,.06)}
+.social-btn.instagram:hover{border-color:#E1306C;color:#E1306C;background:rgba(225,48,108,.06)}
+.social-btn.linkedin:hover{border-color:#0077B5;color:#0077B5;background:rgba(0,119,181,.06)}
+.hire-cta{display:inline-flex;align-items:center;gap:.6rem;background:var(--grad);color:#fff;padding:.95rem 2.4rem;font-size:.85rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;border:none;font-family:'Outfit',sans-serif;transition:transform .2s,box-shadow .2s}
+.hire-cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(232,160,32,.28)}
+
+footer{padding:1.6rem 5vw;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);flex-wrap:wrap;gap:.5rem}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}
+.reveal.visible{opacity:1;transform:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ════════════════════════════════════════
+   MODAL BASE
+════════════════════════════════════════ */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--surface);border:1px solid var(--border);width:94%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.8rem;border-bottom:1px solid var(--border);background:var(--card);flex-shrink:0}
+.modal-head h2{font-family:'Playfair Display',serif;font-size:1.2rem}
+.modal-head .mtag{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.modal-close{background:none;border:1px solid var(--border);color:var(--muted);width:32px;height:32px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.modal-close:hover{border-color:#e74c3c;color:#e74c3c}
+.modal-body{flex:1;overflow-y:auto;padding:1.8rem}
+
+/* ── SHARED FORM ELEMENTS ── */
+.f-group{display:flex;flex-direction:column;gap:.38rem;margin-bottom:1rem}
+.f-group label{font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.f-input,.f-select,.f-textarea{background:var(--card);border:1px solid var(--border);color:var(--ink);padding:.75rem 1rem;font-family:'Outfit',sans-serif;font-size:.875rem;width:100%;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none;resize:none}
+.f-input:focus,.f-select:focus,.f-textarea:focus{border-color:var(--accent)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f-section-title{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:1.5rem 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.f-btn{background:var(--grad);color:#fff;border:none;padding:.82rem 1.4rem;font-family:'Outfit',sans-serif;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:opacity .2s;width:100%}
+.f-btn:hover{opacity:.85}
+.f-btn-ghost{background:none;border:1px solid var(--border);color:var(--muted);padding:.78rem 1.4rem;font-family:'Outfit',sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;width:100%}
+.f-btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.f-msg{margin-top:.7rem;font-size:.76rem;text-align:center;min-height:1.1em}
+.drop-zone{border:2px dashed var(--border);padding:2.2rem;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.drop-zone:hover,.drop-zone.dz-over{border-color:var(--accent);background:rgba(232,160,32,.04)}
+.drop-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dz-icon{font-size:1.8rem;margin-bottom:.5rem;opacity:.4}
+.dz-text{font-size:.76rem;color:var(--muted)}
+.dz-text strong{color:var(--accent)}
+.prev-wrap{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.prev-thumb{width:64px;height:64px;object-fit:cover;border:1px solid var(--border)}
+
+/* ════════════════════════════════════════
+   ADMIN PANEL
+════════════════════════════════════════ */
+#adminOverlay{max-width:1000px}
+.adm-login{display:flex;flex-direction:column;gap:.9rem;max-width:300px;margin:0 auto;padding:2rem 0}
+.adm-login-title{font-family:'Playfair Display',serif;font-size:1.4rem;text-align:center;margin-bottom:.3rem}
+.adm-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.8rem;flex-wrap:wrap}
+.adm-tab{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);padding:.72rem 1.2rem;font-family:'Outfit',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-bottom:-1px}
+.adm-tab.active{color:var(--accent);border-color:var(--accent)}
+.adm-pane{display:none}
+.adm-pane.active{display:block}
+.adm-dash{display:none}
+.adm-dash.active{display:block}
+.adm-card{background:var(--card);border:1px solid var(--border);padding:1.6rem;margin-bottom:1.2rem}
+.adm-card h3{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1.3rem}
+.designs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem}
+.dm-card{background:var(--surface);border:1px solid var(--border);overflow:hidden}
+.dm-thumb{width:100%;aspect-ratio:4/3;overflow:hidden}
+.dm-thumb img{width:100%;height:100%;object-fit:cover}
+.dm-ph{width:100%;aspect-ratio:4/3;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:2rem;opacity:.3}
+.dm-body{padding:.8rem}
+.dm-title{font-size:.8rem;font-weight:500;margin-bottom:.18rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-cat{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.6rem}
+.dm-actions{display:flex;gap:.35rem}
+.dm-btn{flex:1;background:none;border:1px solid var(--border);color:var(--muted);padding:.35rem;font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s}
+.dm-btn.del:hover{border-color:#e74c3c;color:#e74c3c;background:rgba(231,76,60,.07)}
+.dm-btn.tog:hover{border-color:var(--accent);color:var(--accent)}
+.dm-btn.edt:hover{border-color:#3498db;color:#3498db}
+.svc-manage-list{display:flex;flex-direction:column;gap:.7rem}
+.sm-item{background:var(--surface);border:1px solid var(--border);padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.sm-item-info{}
+.sm-item-name{font-size:.9rem;font-weight:500;margin-bottom:.15rem}
+.sm-item-price{font-size:.72rem;color:var(--accent)}
+.sm-item-actions{display:flex;gap:.4rem;flex-shrink:0}
+.orders-list{display:flex;flex-direction:column;gap:.7rem}
+.order-item{background:var(--surface);border:1px solid var(--border);padding:1.2rem 1.4rem}
+.order-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}
+.order-id{font-size:.65rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.order-status{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .7rem;border:1px solid}
+.order-status.pending{border-color:#e8a020;color:#e8a020}
+.order-status.inprogress{border-color:#3498db;color:#3498db}
+.order-status.done{border-color:#2ecc71;color:#2ecc71}
+.order-body{font-size:.82rem;color:var(--muted);line-height:1.7}
+.order-body strong{color:var(--ink)}
+.order-footer{margin-top:.8rem;display:flex;gap:.5rem;align-items:center}
+.status-sel{background:var(--card);border:1px solid var(--border);color:var(--ink);padding:.38rem .7rem;font-family:'Outfit',sans-serif;font-size:.72rem;outline:none;-webkit-appearance:none;appearance:none}
+.no-data{text-align:center;padding:2.5rem;color:var(--muted);font-size:.85rem}
+
+/* ════════════════════════════════════════
+   ORDER MODAL
+════════════════════════════════════════ */
+#orderOverlay{max-width:600px}
+.order-steps{display:flex;gap:0;margin-bottom:2rem}
+.order-step{flex:1;text-align:center;position:relative}
+.order-step::after{content:'';position:absolute;top:12px;left:50%;width:100%;height:1px;background:var(--border)}
+.order-step:last-child::after{display:none}
+.os-num{width:24px;height:24px;border-radius:50%;background:var(--border);color:var(--muted);font-size:.7rem;display:flex;align-items:center;justify-content:center;margin:0 auto .4rem;position:relative;z-index:1;transition:all .3s}
+.os-lbl{font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);transition:color .3s}
+.order-step.active .os-num{background:var(--grad);color:#fff}
+.order-step.active .os-lbl{color:var(--accent)}
+.order-step.done .os-num{background:var(--success);color:#fff}
+.order-page{display:none}
+.order-page.active{display:block}
+.service-select-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.2rem}
+.svc-sel-card{border:1px solid var(--border);padding:1rem;cursor:pointer;transition:all .2s;background:var(--card)}
+.svc-sel-card:hover,.svc-sel-card.selected{border-color:var(--accent);background:rgba(232,160,32,.07)}
+.svc-sel-card.selected .svc-sel-name{color:var(--accent)}
+.svc-sel-name{font-size:.88rem;font-weight:500;margin-bottom:.25rem}
+.svc-sel-price{font-size:.7rem;color:var(--accent)}
+.svc-sel-desc{font-size:.72rem;color:var(--muted);margin-top:.3rem}
+.order-summary{background:var(--card);border:1px solid var(--border);padding:1.2rem;margin-bottom:1.2rem}
+.order-sum-row{display:flex;justify-content:space-between;font-size:.82rem;padding:.3rem 0;border-bottom:1px solid var(--border)}
+.order-sum-row:last-child{border-bottom:none;font-weight:500;color:var(--accent)}
+.order-success{text-align:center;padding:2rem 0}
+.order-success-icon{font-size:3rem;margin-bottom:1rem}
+.order-success h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:.5rem}
+.order-success p{color:var(--muted);font-size:.88rem;line-height:1.75}
+
+/* ════════════════════════════════════════
+   LIGHTBOX
+════════════════════════════════════════ */
+#lightbox{display:none;position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.95);align-items:center;justify-content:center;flex-direction:column}
+#lightbox.open{display:flex}
+#lb-img{max-width:90vw;max-height:80vh;object-fit:contain;border:1px solid var(--border)}
+#lb-title{margin-top:1rem;font-family:'Playfair Display',serif;font-size:1.1rem}
+#lb-cat{font-size:.68rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-top:.3rem}
+#lb-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:1px solid var(--border);color:var(--muted);width:36px;height:36px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+#lb-close:hover{border-color:#e74c3c;color:#e74c3c}
+
+@media(max-width:768px){
+  #hero{grid-template-columns:1fr;padding-top:88px}
+  .hero-visual{height:52vw}
+  .hf1{left:0}.hf2{right:0}
+  #about{grid-template-columns:1fr;gap:2.5rem}
+  .skills-layout{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .service-select-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#" class="nav-logo" id="navLogo">Mohamed <span>Shiras</span></a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-order-btn" onclick="openOrder()">Order Now</button>
+    <button class="nav-admin-btn" onclick="openAdmin()">Admin ⚙</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-text">
+    <div class="hero-badge"><span class="pulse-dot"></span> <span id="heroBadge">Available for opportunities</span></div>
+    <h1 class="hero-name" id="heroName">Mohamed<br><span class="hl">Shiras</span></h1>
+    <p class="hero-tagline" id="heroTagline">Graphic Designer · Pre-press Specialist · Visual Storyteller</p>
+    <p class="hero-desc" id="heroDesc">A dynamic designer based in Kandy, Sri Lanka — crafting compelling visuals through branding, print production, and digital artwork using Adobe Photoshop and CorelDraw.</p>
+    <div class="hero-btns">
+      <button class="btn-grad" onclick="openOrder()">Order a Design →</button>
+      <a href="#work" class="btn-ghost">View Portfolio</a>
+    </div>
+    <div class="hero-socials" id="heroSocials">
+      <!-- populated by JS -->
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-bg"></div>
+      <div class="hero-mono" id="heroMono">MS</div>
+      <img class="hero-avatar-img" id="heroAvatar" src="" alt="" style="display:none"/>
+      <div class="hero-card-info">
+        <div class="hero-card-name" id="cardName">Mohamed Shiras</div>
+        <div class="hero-card-title" id="cardTitle">Graphic Designer · Kandy, Sri Lanka</div>
+      </div>
+    </div>
+    <div class="hero-float hf1"><span id="statYears">2+</span><small>Years Exp.</small></div>
+    <div class="hero-float hf2"><span id="statProjects">4+</span><small>Projects</small></div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="mq-wrap">
+  <div class="mq-track" id="mqTrack">
+    <span>Adobe Photoshop</span><span class="dot">·</span><span>CorelDraw</span><span class="dot">·</span><span>Logo Design</span><span class="dot">·</span><span>Pre-press Production</span><span class="dot">·</span><span>Brand Identity</span><span class="dot">·</span><span>Publication Layout</span><span class="dot">·</span><span>Color Correction</span><span class="dot">·</span><span>Large Format Print</span><span class="dot">·</span>
+    <span>Adobe Photoshop</span><span class="dot">·</span><span>CorelDraw</span><span class="dot">·</span><span>Logo Design</span><span class="dot">·</span><span>Pre-press Production</span><span class="dot">·</span><span>Brand Identity</span><span class="dot">·</span><span>Publication Layout</span><span class="dot">·</span><span>Color Correction</span><span class="dot">·</span><span>Large Format Print</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div>
+    <p class="sec-label reveal">About Me</p>
+    <h2 class="sec-title reveal">The designer <em>behind the work</em></h2>
+    <div class="about-body reveal" id="aboutBody">
+      <p>I'm a <strong>Graphic Designer</strong> based in <strong>Kandy, Sri Lanka</strong>, currently advancing my technical knowledge with an <strong>HND in Networking Engineering</strong> at ESOFT University.</p>
+      <p>My expertise spans visual branding, logo development, pre-press production, and large format print. I translate conceptual ideas into compelling designs that deliver results.</p>
+      <p>I hold an <strong>NVQ Level 4 in Graphic Designing</strong> and bring hands-on experience from both a publication house and an active print shop.</p>
+    </div>
+    <div class="about-langs reveal" id="aboutLangs">
+      <span class="lang-tag">English <span>— Proficient</span></span>
+      <span class="lang-tag">Tamil <span>— Native</span></span>
+      <span class="lang-tag">Sinhala <span>— Proficient</span></span>
+    </div>
+  </div>
+  <div class="reveal">
+    <p class="sec-label">At a Glance</p>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-num" id="glanceYears">2+</div><div class="stat-lbl">Years Experience</div></div>
+      <div class="stat-box"><div class="stat-num" id="glanceProjects">4+</div><div class="stat-lbl">Projects Completed</div></div>
+      <div class="stat-box"><div class="stat-num" id="glanceClients">10+</div><div class="stat-lbl">Happy Clients</div></div>
+      <div class="stat-box"><div class="stat-num" id="glanceTools">3+</div><div class="stat-lbl">Tools Mastered</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PORTFOLIO ══ -->
+<section id="work">
+  <p class="sec-label reveal">Portfolio</p>
+  <h2 class="sec-title reveal">Selected <em>Work</em></h2>
+  <div class="work-filters reveal" id="workFilters">
+    <button class="filter-btn active" onclick="filterWork('all',this)">All</button>
+  </div>
+  <div class="portfolio-grid" id="portfolioGrid">
+    <!-- populated by JS -->
+    <button class="p-add-btn" onclick="openAdmin()" id="addDesignBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+      Add Your Design
+    </button>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <p class="sec-label reveal">What I Offer</p>
+  <h2 class="sec-title reveal">Design <em>Services</em></h2>
+  <div class="services-grid" id="servicesGrid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- ══ SKILLS ══ -->
+<section id="skills">
+  <p class="sec-label reveal">Capabilities</p>
+  <h2 class="sec-title reveal">Skills &amp; <em>Tools</em></h2>
+  <div class="skills-layout" id="skillsLayout">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- ══ EXPERIENCE ══ -->
+<section id="experience">
+  <p class="sec-label reveal">Career</p>
+  <h2 class="sec-title reveal">Work <em>Experience</em></h2>
+  <div class="exp-list" id="expList">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- ══ EDUCATION ══ -->
+<section id="education">
+  <p class="sec-label reveal">Qualifications</p>
+  <h2 class="sec-title reveal">Education &amp; <em>Certifications</em></h2>
+  <div class="edu-grid" id="eduGrid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <p class="sec-label reveal">Reach Out</p>
+  <h2 class="sec-title reveal">Let's <em>Connect</em></h2>
+  <div class="contact-grid" id="contactGrid">
+    <!-- populated by JS -->
+  </div>
+  <div class="social-row reveal" id="socialRow">
+    <!-- populated by JS -->
+  </div>
+  <a class="hire-cta reveal" id="hireCta" href="#">Hire Me →</a>
+</section>
+
+<footer>
+  <span id="footerLeft">© 2026 Mohamed Shiras</span>
+  <span id="footerRight">Graphic Designer · Kandy, Sri Lanka</span>
+</footer>
+
+<!-- ══════════ LIGHTBOX ══════════ -->
+<div id="lightbox">
+  <button id="lb-close" onclick="closeLightbox()">✕</button>
+  <img id="lb-img" src="" alt=""/>
+  <div id="lb-title"></div>
+  <div id="lb-cat"></div>
+</div>
+
+<!-- ══════════ ORDER MODAL ══════════ -->
+<div class="modal-overlay" id="orderOverlay">
+  <div class="modal-box" style="max-width:600px">
+    <div class="modal-head">
+      <div><h2>Order a Design</h2><div class="mtag">Zenthory Creations</div></div>
+      <button class="modal-close" onclick="closeOrder()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="order-steps">
+        <div class="order-step active" id="ostep0"><div class="os-num">1</div><div class="os-lbl">Service</div></div>
+        <div class="order-step" id="ostep1"><div class="os-num">2</div><div class="os-lbl">Details</div></div>
+        <div class="order-step" id="ostep2"><div class="os-num">3</div><div class="os-lbl">Confirm</div></div>
+      </div>
+      <!-- Page 0: Service -->
+      <div class="order-page active" id="opage0">
+        <p class="f-section-title">Choose a Service</p>
+        <div class="service-select-grid" id="svcSelectGrid"></div>
+        <div class="f-group">
+          <label>Additional Notes</label>
+          <textarea class="f-textarea" id="oNotes" rows="3" placeholder="Any specific requirements, colors, style preferences..."></textarea>
+        </div>
+        <button class="f-btn" onclick="orderNext(1)">Next →</button>
+      </div>
+      <!-- Page 1: Details -->
+      <div class="order-page" id="opage1">
+        <p class="f-section-title">Your Details</p>
+        <div class="f-row">
+          <div class="f-group"><label>Your Name *</label><input class="f-input" id="oName" placeholder="Full Name"/></div>
+          <div class="f-group"><label>WhatsApp / Phone *</label><input class="f-input" id="oPhone" placeholder="+94 77 xxx xxxx"/></div>
+        </div>
+        <div class="f-group"><label>Email</label><input class="f-input" id="oEmail" placeholder="your@email.com" type="email"/></div>
+        <div class="f-group"><label>Deadline / Timeline</label><input class="f-input" id="oDeadline" placeholder="e.g. 3 days, urgent, flexible..."/></div>
+        <div class="f-row" style="margin-top:.5rem">
+          <button class="f-btn-ghost" onclick="orderNext(0)">← Back</button>
+          <button class="f-btn" onclick="orderNext(2)">Next →</button>
+        </div>
+      </div>
+      <!-- Page 2: Confirm -->
+      <div class="order-page" id="opage2">
+        <p class="f-section-title">Order Summary</p>
+        <div class="order-summary" id="orderSummary"></div>
+        <div class="f-group">
+          <label>Preferred Contact Method</label>
+          <select class="f-select" id="oContact">
+            <option value="whatsapp">WhatsApp</option>
+            <option value="email">Email</option>
+            <option value="both">Both</option>
+          </select>
+        </div>
+        <div class="f-msg" id="oMsg"></div>
+        <div class="f-row">
+          <button class="f-btn-ghost" onclick="orderNext(1)">← Back</button>
+          <button class="f-btn" onclick="placeOrder()">Place Order ✓</button>
+        </div>
+      </div>
+      <!-- Page 3: Success -->
+      <div class="order-page" id="opage3">
+        <div class="order-success">
+          <div class="order-success-icon">🎉</div>
+          <h3>Order Received!</h3>
+          <p id="orderSuccessMsg">Thank you! Mohamed will contact you within 24 hours via WhatsApp to discuss your project.</p>
+          <div style="margin-top:1.5rem;display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap">
+            <button class="f-btn" style="width:auto;padding:.75rem 1.6rem" onclick="openWhatsApp()">Message on WhatsApp</button>
+            <button class="f-btn-ghost" style="width:auto;padding:.72rem 1.4rem" onclick="closeOrder()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ADMIN OVERLAY ══════════ -->
+<div class="modal-overlay" id="adminOverlay">
+  <div class="modal-box" style="max-width:1000px">
+    <div class="modal-head">
+      <div><h2>Admin Panel</h2><div class="mtag">Full Portfolio Control</div></div>
+      <button class="modal-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- LOGIN -->
+      <div id="admLogin">
+        <div class="adm-login">
+          <div class="adm-login-title">Admin Login</div>
+          <small style="text-align:center;color:var(--muted);font-size:.76rem">Manage all portfolio content</small>
+          <input class="f-input" type="password" id="admPass" placeholder="Password" onkeydown="if(event.key==='Enter')doAdmLogin()"/>
+          <div class="f-msg" id="admErr" style="color:#e74c3c"></div>
+          <button class="f-btn" onclick="doAdmLogin()">Login</button>
+          <small style="text-align:center;color:var(--muted);margin-top:.4rem">Default: <strong style="color:var(--accent)">shiras2026</strong></small>
+        </div>
+      </div>
+      <!-- DASHBOARD -->
+      <div id="admDash" class="adm-dash">
+        <div class="adm-tabs">
+          <button class="adm-tab active" onclick="admTab(this,'profile')">Profile</button>
+          <button class="adm-tab" onclick="admTab(this,'designs')">Designs</button>
+          <button class="adm-tab" onclick="admTab(this,'services')">Services</button>
+          <button class="adm-tab" onclick="admTab(this,'skills')">Skills</button>
+          <button class="adm-tab" onclick="admTab(this,'experience')">Experience</button>
+          <button class="adm-tab" onclick="admTab(this,'education')">Education</button>
+          <button class="adm-tab" onclick="admTab(this,'contact')">Contact</button>
+          <button class="adm-tab" onclick="admTab(this,'orders')">Orders</button>
+        </div>
+
+        <!-- PROFILE TAB -->
+        <div class="adm-pane active" id="adm-profile">
+          <div class="adm-card">
+            <h3>Hero / Profile</h3>
+            <div class="f-row">
+              <div class="f-group"><label>Full Name</label><input class="f-input" id="pName" value="Mohamed Shiras"/></div>
+              <div class="f-group"><label>Job Title / Tagline</label><input class="f-input" id="pTagline" value="Graphic Designer · Pre-press Specialist · Visual Storyteller"/></div>
+            </div>
+            <div class="f-group"><label>Hero Badge Text</label><input class="f-input" id="pBadge" value="Available for opportunities"/></div>
+            <div class="f-group"><label>Short Description</label><textarea class="f-textarea" id="pDesc" rows="3">A dynamic designer based in Kandy, Sri Lanka — crafting compelling visuals through branding, print production, and digital artwork using Adobe Photoshop and CorelDraw.</textarea></div>
+            <div class="f-row">
+              <div class="f-group"><label>Years Experience (stat)</label><input class="f-input" id="pYears" value="2+"/></div>
+              <div class="f-group"><label>Projects (stat)</label><input class="f-input" id="pProjects" value="4+"/></div>
+              <div class="f-group"><label>Clients (stat)</label><input class="f-input" id="pClients" value="10+"/></div>
+              <div class="f-group"><label>Tools (stat)</label><input class="f-input" id="pTools" value="3+"/></div>
+            </div>
+          </div>
+          <div class="adm-card">
+            <h3>Profile Photo</h3>
+            <div class="drop-zone" id="avatarDZ">
+              <input type="file" accept="image/*" onchange="handleAvatar(this)"/>
+              <div class="dz-icon">🖼️</div>
+              <div class="dz-text" id="avatarDZText"><strong>Upload profile photo</strong><br><span style="font-size:.7rem;opacity:.55">JPG, PNG, WebP</span></div>
+            </div>
+            <div class="prev-wrap" id="avatarPreview"></div>
+          </div>
+          <div class="adm-card">
+            <h3>About Section</h3>
+            <div class="f-group"><label>About Paragraphs (use | to separate paragraphs)</label>
+              <textarea class="f-textarea" id="pAbout" rows="5">I'm a Graphic Designer based in Kandy, Sri Lanka, currently advancing my technical knowledge with an HND in Networking Engineering at ESOFT University.|My expertise spans visual branding, logo development, pre-press production, and large format print. I translate conceptual ideas into compelling designs that deliver results.|I hold an NVQ Level 4 in Graphic Designing and bring hands-on experience from both a publication house and an active print shop.</textarea>
+            </div>
+          </div>
+          <button class="f-btn" onclick="saveProfile()">Save Profile Changes</button>
+          <div class="f-msg" id="profileMsg"></div>
+        </div>
+
+        <!-- DESIGNS TAB -->
+        <div class="adm-pane" id="adm-designs">
+          <div class="adm-card">
+            <h3>Upload New Design</h3>
+            <div class="f-row">
+              <div class="f-group"><label>Title</label><input class="f-input" id="dTitle" placeholder="Project name"/></div>
+              <div class="f-group"><label>Category</label>
+                <select class="f-select" id="dCat">
+                  <option>Logo Design</option><option>Brand Identity</option><option>Packaging Design</option><option>Publication Layout</option><option>Large Format Print</option><option>Business Card</option><option>Social Media Design</option><option>Book Cover</option><option>Banner Design</option><option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="f-row">
+              <div class="f-group"><label>Tools Used</label><input class="f-input" id="dTools" placeholder="e.g. Photoshop, CorelDraw"/></div>
+              <div class="f-group"><label>Client Name (optional)</label><input class="f-input" id="dClient" placeholder="e.g. Sakura Products"/></div>
+            </div>
+            <div class="f-group"><label>Description</label><textarea class="f-textarea" id="dDesc" rows="2" placeholder="Brief description of the project..."></textarea></div>
+            <div class="f-group"><label>Image</label>
+              <div class="drop-zone" id="designDZ">
+                <input type="file" accept="image/*" onchange="handleDesignFile(this)"/>
+                <div class="dz-icon">🎨</div>
+                <div class="dz-text" id="designDZText"><strong>Click or drag</strong> to upload design image</div>
+              </div>
+              <div class="prev-wrap" id="designPreview"></div>
+            </div>
+            <button class="f-btn" onclick="addDesign()">Add to Portfolio</button>
+            <div class="f-msg" id="designMsg"></div>
+          </div>
+          <div class="adm-card">
+            <h3>Manage Designs</h3>
+            <div class="designs-grid" id="admDesignsGrid"></div>
+          </div>
+        </div>
+
+        <!-- SERVICES TAB -->
+        <div class="adm-pane" id="adm-services">
+          <div class="adm-card">
+            <h3>Add / Edit Service</h3>
+            <div class="f-row">
+              <div class="f-group"><label>Service Name</label><input class="f-input" id="sName" placeholder="e.g. Logo Design"/></div>
+              <div class="f-group"><label>Icon (emoji)</label><input class="f-input" id="sIcon" placeholder="🎨" maxlength="5"/></div>
+            </div>
+            <div class="f-row">
+              <div class="f-group"><label>Starting Price</label><input class="f-input" id="sPrice" placeholder="e.g. LKR 2,500 / Rs. 2500"/></div>
+              <div class="f-group"><label>Delivery Time</label><input class="f-input" id="sDelivery" placeholder="e.g. 2-3 days"/></div>
+            </div>
+            <div class="f-group"><label>Description</label><textarea class="f-textarea" id="sDesc" rows="2" placeholder="What's included in this service..."></textarea></div>
+            <button class="f-btn" onclick="addService()">Add Service</button>
+            <div class="f-msg" id="serviceMsg"></div>
+          </div>
+          <div class="adm-card">
+            <h3>Current Services</h3>
+            <div class="svc-manage-list" id="admSvcList"></div>
+          </div>
+        </div>
+
+        <!-- SKILLS TAB -->
+        <div class="adm-pane" id="adm-skills">
+          <div class="adm-card">
+            <h3>Add / Edit Skill</h3>
+            <div class="f-row">
+              <div class="f-group"><label>Skill Name</label><input class="f-input" id="skName" placeholder="e.g. Adobe Photoshop"/></div>
+              <div class="f-group"><label>Level %</label><input class="f-input" id="skPct" type="number" min="1" max="100" placeholder="95"/></div>
+            </div>
+            <div class="f-row">
+              <div class="f-group"><label>Level Label</label><input class="f-input" id="skLevel" placeholder="Expert / Advanced / Proficient"/></div>
+              <div class="f-group"><label>Group / Category</label><input class="f-input" id="skGroup" placeholder="e.g. Software Proficiency"/></div>
+            </div>
+            <button class="f-btn" onclick="addSkill()">Add Skill</button>
+            <div class="f-msg" id="skillMsg"></div>
+          </div>
+          <div class="adm-card">
+            <h3>Current Skills</h3>
+            <div class="svc-manage-list" id="admSkillList"></div>
+          </div>
+        </div>
+
+        <!-- EXPERIENCE TAB -->
+        <div class="adm-pane" id="adm-experience">
+          <div class="adm-card">
+            <h3>Add Experience</h3>
+            <div class="f-row">
+              <div class="f-group"><label>Role / Position</label><input class="f-input" id="exRole" placeholder="e.g. Graphic Designer"/></div>
+              <div class="f-group"><label>Company</label><input class="f-input" id="exCompany" placeholder="e.g. Mobile Art & Print Shop"/></div>
+            </div>
+            <div class="f-row">
+              <div class="f-group"><label>Date</label><input class="f-input" id="exDate" placeholder="e.g. Jul 2023 – Apr 2024 / Current"/></div>
+              <div class="f-group"><label>Location</label><input class="f-input" id="exLocation" placeholder="e.g. Kandy, Sri Lanka"/></div>
+            </div>
+            <div class="f-group"><label>Bullet Points (use | to separate)</label><textarea class="f-textarea" id="exBullets" rows="4" placeholder="Designed branding materials...|Managed client revisions..."></textarea></div>
+            <button class="f-btn" onclick="addExp()">Add Experience</button>
+            <div class="f-msg" id="expMsg"></div>
+          </div>
+          <div class="adm-card">
+            <h3>Current Experience</h3>
+            <div class="svc-manage-list" id="admExpList"></div>
+          </div>
+        </div>
+
+        <!-- EDUCATION TAB -->
+        <div class="adm-pane" id="adm-education">
+          <div class="adm-card">
+            <h3>Add Education / Certification</h3>
+            <div class="f-row">
+              <div class="f-group"><label>Degree / Certificate</label><input class="f-input" id="edDeg" placeholder="e.g. NVQ Level 4 in Graphic Designing"/></div>
+              <div class="f-group"><label>Institution</label><input class="f-input" id="edOrg" placeholder="e.g. ESOFT University"/></div>
+            </div>
+            <div class="f-group"><label>Year / Period</label><input class="f-input" id="edYear" placeholder="e.g. 2023–2024 / Current"/></div>
+            <button class="f-btn" onclick="addEdu()">Add</button>
+            <div class="f-msg" id="eduMsg"></div>
+          </div>
+          <div class="adm-card">
+            <h3>Current Education</h3>
+            <div class="svc-manage-list" id="admEduList"></div>
+          </div>
+        </div>
+
+        <!-- CONTACT TAB -->
+        <div class="adm-pane" id="adm-contact">
+          <div class="adm-card">
+            <h3>Contact & Social Links</h3>
+            <div class="f-row">
+              <div class="f-group"><label>Email</label><input class="f-input" id="cEmail" value="hajialimohamedshiras@gmail.com"/></div>
+              <div class="f-group"><label>Phone 1 (WhatsApp)</label><input class="f-input" id="cPhone1" value="+94779342223"/></div>
+            </div>
+            <div class="f-row">
+              <div class="f-group"><label>Phone 2</label><input class="f-input" id="cPhone2" value="+94786824458"/></div>
+              <div class="f-group"><label>Location</label><input class="f-input" id="cLocation" value="Kandy, Sri Lanka"/></div>
+            </div>
+            <div class="f-row">
+              <div class="f-group"><label>WhatsApp Number (digits only)</label><input class="f-input" id="cWA" value="94779342223" placeholder="94777777777"/></div>
+              <div class="f-group"><label>Instagram Handle</label><input class="f-input" id="cIG" value="zenthory_creations"/></div>
+            </div>
+            <div class="f-row">
+              <div class="f-group"><label>LinkedIn URL</label><input class="f-input" id="cLI" value="https://linkedin.com/in/mohamed-shiras"/></div>
+              <div class="f-group"><label>Facebook URL (optional)</label><input class="f-input" id="cFB" value=""/></div>
+            </div>
+            <div class="f-group"><label>Address</label><input class="f-input" id="cAddress" value="148/B Wattegama Road, Madawala Bazaar, Kandy"/></div>
+            <button class="f-btn" onclick="saveContact()">Save Contact Info</button>
+            <div class="f-msg" id="contactMsg"></div>
+          </div>
+        </div>
+
+        <!-- ORDERS TAB -->
+        <div class="adm-pane" id="adm-orders">
+          <div class="adm-card">
+            <h3>Incoming Orders</h3>
+            <div class="orders-list" id="ordersList"></div>
+          </div>
+        </div>
+
+      </div><!-- end admDash -->
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════
+let S = {
+  profile:{
+    name:'Mohamed Shiras', tagline:'Graphic Designer · Pre-press Specialist · Visual Storyteller',
+    badge:'Available for opportunities',
+    desc:'A dynamic designer based in Kandy, Sri Lanka — crafting compelling visuals through branding, print production, and digital artwork using Adobe Photoshop and CorelDraw.',
+    years:'2+', projects:'4+', clients:'10+', tools:'3+', avatar:'',
+    about:'I\'m a Graphic Designer based in Kandy, Sri Lanka, currently advancing my technical knowledge with an HND in Networking Engineering at ESOFT University.|My expertise spans visual branding, logo development, pre-press production, and large format print. I translate conceptual ideas into compelling designs that deliver results.|I hold an NVQ Level 4 in Graphic Designing and bring hands-on experience from both a publication house and an active print shop.'
+  },
+  contact:{
+    email:'hajialimohamedshiras@gmail.com', phone1:'+94779342223', phone2:'+94786824458',
+    location:'Kandy, Sri Lanka', wa:'94779342223',
+    ig:'zenthory_creations', li:'https://linkedin.com/in/mohamed-shiras', fb:'', address:'148/B Wattegama Road, Madawala Bazaar, Kandy'
+  },
+  designs:[
+    {id:1,title:'Sakura Products — Label Series',cat:'Packaging Design',tools:'Photoshop · Illustrator · CorelDraw',client:'Sakura Products',desc:'Multilingual packaging labels for dry food products.',img:'',visible:true},
+    {id:2,title:'Eastern Crave — Menu Banner',cat:'Large Format Print',tools:'Photoshop · Illustrator · CorelDraw',client:'Eastern Crave',desc:'Wide-format digital menu banner with 30+ items.',img:'',visible:true},
+    {id:3,title:'DN Tattoo — Monogram Logo',cat:'Logo Design',tools:'CorelDraw',client:'DN Tattoo',desc:'Custom monogram logo with pixel-dispersion effect.',img:'',visible:true},
+    {id:4,title:'Chocosz Kingdom — Brand Identity',cat:'Business Card',tools:'CorelDraw',client:'Chocosz Kingdom',desc:'Professional business card with cream, gold & chocolate palette.',img:'',visible:true}
+  ],
+  services:[
+    {id:1,name:'Logo Design',icon:'✏️',price:'LKR 2,500+',delivery:'2-3 days',desc:'Custom logo & brand mark design tailored to your business identity.'},
+    {id:2,name:'Brand Identity',icon:'🎨',price:'LKR 8,000+',delivery:'5-7 days',desc:'Complete brand identity including logo, color palette, typography, and brand guide.'},
+    {id:3,name:'Packaging Design',icon:'📦',price:'LKR 3,500+',delivery:'3-4 days',desc:'Product label & packaging design with multilingual support and print-ready files.'},
+    {id:4,name:'Large Format Print',icon:'🖼️',price:'LKR 3,000+',delivery:'2-3 days',desc:'Banners, flex boards, and large format designs optimized for print.'},
+    {id:5,name:'Business Card',icon:'💼',price:'LKR 1,500+',delivery:'1-2 days',desc:'Professional business card design — front & back, print-ready CMYK files.'},
+    {id:6,name:'Publication Layout',icon:'📖',price:'LKR 5,000+',delivery:'3-5 days',desc:'Book covers, brochures, and publication layouts for offset printing.'},
+  ],
+  skills:[
+    {id:1,name:'Adobe Photoshop',pct:95,level:'Expert',group:'Software Proficiency'},
+    {id:2,name:'CorelDraw',pct:93,level:'Expert',group:'Software Proficiency'},
+    {id:3,name:'Adobe Illustrator',pct:78,level:'Proficient',group:'Software Proficiency'},
+    {id:4,name:'Microsoft Office',pct:74,level:'Proficient',group:'Software Proficiency'},
+    {id:5,name:'Pre-press Production',pct:92,level:'Advanced',group:'Design Specialties'},
+    {id:6,name:'Visual Branding & Logo Design',pct:85,level:'Advanced',group:'Design Specialties'},
+    {id:7,name:'Publication Layout',pct:80,level:'Proficient',group:'Design Specialties'},
+    {id:8,name:'Color Correction & CMYK',pct:89,level:'Advanced',group:'Design Specialties'},
+    {id:9,name:'HTML / Web Design',pct:48,level:'Basic',group:'Technical'},
+    {id:10,name:'Python / C#',pct:38,level:'Basic',group:'Technical'},
+    {id:11,name:'Networking (HND)',pct:58,level:'In Progress',group:'Technical'},
+  ],
+  experience:[
+    {id:1,role:'Graphic Designer & Art Assistant',company:'Mobile Art & Print Shop',date:'Current',location:'Kandy, Sri Lanka',bullets:'Lead design and preparation of diverse printed materials including large format prints, promotional banners, and custom stationery.|Optimized digital assets ensuring high-fidelity color and resolution for customer satisfaction.|Managed client expectations and revisions efficiently with fast turnaround for urgent print jobs.'},
+    {id:2,role:'Pre-press & Design Assistant',company:'Nethera Book Shop · Kurinchi Publication · Nethra Offset Printers',date:'Jul 2023 – Apr 2024',location:'Kandy, Sri Lanka',bullets:'Collaborated with clients to finalize book layouts, covers, and promotional materials for high-volume offset printing.|Implemented quality control — correcting CMYK color modes, bleeds, and resolution — significantly reducing printing errors.|Provided technical support troubleshooting design file compatibility between design studio and printing floor.|Maintained project timelines across three distinct business units simultaneously.'}
+  ],
+  education:[
+    {id:1,deg:'HND in Networking Engineering',org:'ESOFT University, Kandy',year:'Current'},
+    {id:2,deg:'NVQ Level 4 in Graphic Designing',org:'Technical & Vocational Training Center, NYSC Polgolla',year:'2023–2024'},
+    {id:3,deg:'Diploma in Information Technology',org:'Successfully Completed',year:'2022–2023'},
+    {id:4,deg:'Certificate in Business Administration',org:'EDUTA',year:'2025'},
+    {id:5,deg:'Business Design: Build Models That Drive Success',org:'EDUTA',year:'2025'},
+    {id:6,deg:'Web Design Workshop + GIT Course',org:'UI/UX Fundamentals & Version Control',year:'2023'},
+  ],
+  orders:[]
+};
+
+let newDesignImg = null, newAvatarImg = null;
+let orderServiceId = null, oStep = 0;
+const PASS = 'shiras2026';
+
+// ══════════════════════════════════════════════════════
+//  RENDER FUNCTIONS
+// ══════════════════════════════════════════════════════
+function renderAll(){
+  renderProfile(); renderPortfolio(); renderServices(); renderSkills();
+  renderExperience(); renderEducation(); renderContact();
+}
+
+function renderProfile(){
+  const p = S.profile;
+  document.getElementById('pageTitle').textContent = p.name + ' — Graphic Designer';
+  document.getElementById('navLogo').innerHTML = p.name.split(' ')[0] + ' <span>' + (p.name.split(' ').slice(1).join(' ') || '') + '</span>';
+  document.getElementById('heroBadge').textContent = p.badge;
+  document.getElementById('heroName').innerHTML = p.name.split(' ')[0] + '<br><span class="hl">' + p.name.split(' ').slice(1).join(' ') + '</span>';
+  document.getElementById('heroTagline').textContent = p.tagline;
+  document.getElementById('heroDesc').textContent = p.desc;
+  document.getElementById('heroMono').textContent = p.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('cardName').textContent = p.name;
+  document.getElementById('cardTitle').textContent = p.tagline.split('·')[0].trim() + ' · ' + S.contact.location;
+  document.getElementById('statYears').textContent = p.years;
+  document.getElementById('statProjects').textContent = p.projects;
+  document.getElementById('glanceYears').textContent = p.years;
+  document.getElementById('glanceProjects').textContent = p.projects;
+  document.getElementById('glanceClients').textContent = p.clients;
+  document.getElementById('glanceTools').textContent = p.tools;
+  // avatar
+  const av = document.getElementById('heroAvatar');
+  if(p.avatar){ av.src=p.avatar; av.style.display='block'; document.getElementById('heroMono').style.opacity='0'; }
+  else { av.style.display='none'; document.getElementById('heroMono').style.opacity='0.12'; }
+  // about
+  const ab = document.getElementById('aboutBody');
+  ab.innerHTML = p.about.split('|').map(t=>`<p>${t}</p>`).join('');
+  // footer
+  document.getElementById('footerLeft').textContent = '© 2026 ' + p.name;
+  document.getElementById('footerRight').textContent = p.tagline.split('·')[0].trim() + ' · ' + S.contact.location;
+  // socials in hero
+  renderHeroSocials();
+}
+
+function renderHeroSocials(){
+  const c = S.contact;
+  const row = document.getElementById('heroSocials');
+  row.innerHTML = `
+    ${c.wa ? `<a href="https://wa.me/${c.wa}" target="_blank" class="hero-social-link whatsapp">${svgWA()}<span>WhatsApp</span></a>` : ''}
+    ${c.ig ? `<a href="https://instagram.com/${c.ig}" target="_blank" class="hero-social-link instagram">${svgIG()}<span>@${c.ig}</span></a>` : ''}
+    ${c.li ? `<a href="${c.li}" target="_blank" class="hero-social-link linkedin">${svgLI()}<span>LinkedIn</span></a>` : ''}
+  `;
+}
+
+function svgWA(){return`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`}
+function svgIG(){return`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>`}
+function svgLI(){return`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`}
+function svgFB(){return`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>`}
+function svgEmail(){return`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`}
+function svgPhone(){return`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.36-.36a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>`}
+function svgPin(){return`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>`}
+
+function renderPortfolio(){
+  const grid = document.getElementById('portfolioGrid');
+  const ph = ['🏷️','🍔','⚡','🍫','🎨','📐','🖼️','🖋️'];
+  const bgColors = ['linear-gradient(135deg,#1a160f,#0d0a06)','linear-gradient(135deg,#1a1208,#100c04)','linear-gradient(135deg,#0d0d0d,#1a1a1a)','linear-gradient(135deg,#1a0e08,#0f0804)'];
+  const addBtn = document.getElementById('addDesignBtn');
+  // remove existing items except add btn
+  [...grid.querySelectorAll('.p-item')].forEach(el=>el.remove());
+  const visible = S.designs.filter(d=>d.visible);
+  visible.forEach((d,i)=>{
+    const div = document.createElement('div');
+    div.className = 'p-item';
+    div.onclick = ()=>openLightbox(d);
+    div.innerHTML = `
+      <div class="p-thumb">
+        <div class="p-thumb-inner" ${d.img ? '' : `style="background:${bgColors[i%bgColors.length]}"`}>
+          ${d.img ? `<img src="${d.img}" alt="${d.title}"/>` : `<div class="p-ph">${ph[i%ph.length]}</div>`}
+        </div>
+        <div class="p-overlay"><div style="font-size:.72rem;color:#fff;opacity:.85">${d.title}</div></div>
+      </div>
+      <div class="p-meta"><p class="p-cat">${d.cat}</p><h3 class="p-title">${d.title}</h3><p class="p-tools">${d.tools||''}</p></div>`;
+    grid.insertBefore(div,addBtn);
+  });
+  // filters
+  const cats = [...new Set(S.designs.map(d=>d.cat))];
+  const fw = document.getElementById('workFilters');
+  fw.innerHTML = '<button class="filter-btn active" onclick="filterWork(\'all\',this)">All</button>' +
+    cats.map(c=>`<button class="filter-btn" onclick="filterWork('${c}',this)">${c}</button>`).join('');
+  addBtn.style.display = visible.length >= 8 ? 'none' : 'flex';
+}
+
+function filterWork(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.p-item').forEach(el=>{
+    el.style.display = (cat==='all' || el.querySelector('.p-cat').textContent===cat) ? 'block' : 'none';
+  });
+}
+
+function renderServices(){
+  const g = document.getElementById('servicesGrid');
+  g.innerHTML = S.services.map(s=>`
+    <div class="svc-card">
+      <div class="svc-icon">${s.icon}</div>
+      <div class="svc-name">${s.name}</div>
+      <div class="svc-desc">${s.desc}</div>
+      <div class="svc-price">From ${s.price} · ${s.delivery}</div>
+      <button class="svc-order-btn" onclick="openOrder(${s.id})">Order This Service</button>
+    </div>`).join('');
+  // order modal service grid
+  const sg = document.getElementById('svcSelectGrid');
+  sg.innerHTML = S.services.map(s=>`
+    <div class="svc-sel-card" id="ssc-${s.id}" onclick="selectService(${s.id})">
+      <div class="svc-sel-name">${s.icon} ${s.name}</div>
+      <div class="svc-sel-price">From ${s.price}</div>
+      <div class="svc-sel-desc">${s.delivery}</div>
+    </div>`).join('');
+}
+
+function renderSkills(){
+  const groups = {};
+  S.skills.forEach(sk=>{
+    if(!groups[sk.group]) groups[sk.group]=[];
+    groups[sk.group].push(sk);
+  });
+  const groupNames = Object.keys(groups);
+  const mid = Math.ceil(groupNames.length/2);
+  const col1 = groupNames.slice(0,mid);
+  const col2 = groupNames.slice(mid);
+  function colHtml(names){
+    return names.map(gn=>`
+      <div class="skill-group reveal">
+        <p class="sg-title">${gn}</p>
+        ${groups[gn].map(sk=>`
+          <div class="sb-wrap">
+            <div class="sb-head"><span>${sk.name}</span><span>${sk.level}</span></div>
+            <div class="sb-track"><div class="sb-fill" data-w="${sk.pct}"></div></div>
+          </div>`).join('')}
+      </div>`).join('');
+  }
+  document.getElementById('skillsLayout').innerHTML = `<div>${colHtml(col1)}</div><div>${colHtml(col2)}</div>`;
+  observeSkills();
+}
+
+function observeSkills(){
+  const barObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.sb-fill').forEach(b=>b.style.width=b.dataset.w+'%');
+        barObs.unobserve(e.target);
+      }
+    });
+  },{threshold:.25});
+  document.querySelectorAll('.skill-group').forEach(g=>barObs.observe(g));
+  // re-observe reveals
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>revObs.observe(el));
+}
+
+function renderExperience(){
+  document.getElementById('expList').innerHTML = S.experience.map(e=>`
+    <div class="exp-item">
+      <div class="exp-head">
+        <div><div class="exp-role">${e.role}</div><div class="exp-company">${e.company} ${e.location?'— '+e.location:''}</div></div>
+        <div class="exp-date">${e.date}</div>
+      </div>
+      <ul class="exp-bullets">${e.bullets.split('|').map(b=>`<li>${b}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+function renderEducation(){
+  document.getElementById('eduGrid').innerHTML = S.education.map(e=>`
+    <div class="edu-card"><div class="edu-year">${e.year}</div><div class="edu-deg">${e.deg}</div><div class="edu-org">${e.org}</div></div>`).join('');
+}
+
+function renderContact(){
+  const c = S.contact;
+  const cards = [
+    {icon:'📧',lbl:'Email',val:c.email,href:`mailto:${c.email}`},
+    {icon:'📞',lbl:'Phone 1',val:c.phone1,href:`tel:${c.phone1}`},
+    {icon:'📞',lbl:'Phone 2',val:c.phone2,href:`tel:${c.phone2}`},
+    {icon:'📍',lbl:'Location',val:c.location,href:`https://maps.google.com/?q=${encodeURIComponent(c.location)}`},
+    {icon:'📮',lbl:'Address',val:c.address,href:`https://maps.google.com/?q=${encodeURIComponent(c.address)}`},
+  ].filter(x=>x.val);
+  document.getElementById('contactGrid').innerHTML = cards.map(x=>`
+    <div class="contact-card">
+      <div class="contact-icon">${x.icon}</div>
+      <div class="contact-lbl">${x.lbl}</div>
+      <a href="${x.href}" target="_blank" class="contact-val">${x.val}</a>
+    </div>`).join('');
+
+  // Social row
+  const socials = [];
+  if(c.wa) socials.push(`<a href="https://wa.me/${c.wa}" target="_blank" class="social-btn whatsapp">${svgWA()}<span>WhatsApp</span></a>`);
+  if(c.ig) socials.push(`<a href="https://instagram.com/${c.ig}" target="_blank" class="social-btn instagram">${svgIG()}<span>Instagram</span></a>`);
+  if(c.li) socials.push(`<a href="${c.li}" target="_blank" class="social-btn linkedin">${svgLI()}<span>LinkedIn</span></a>`);
+  if(c.fb) socials.push(`<a href="${c.fb}" target="_blank" class="social-btn">${svgFB()}<span>Facebook</span></a>`);
+  if(c.email) socials.push(`<a href="mailto:${c.email}" class="social-btn">${svgEmail()}<span>Email</span></a>`);
+  document.getElementById('socialRow').innerHTML = socials.join('');
+  document.getElementById('hireCta').href = `mailto:${c.email}`;
+}
+
+// ══════════════════════════════════════════════════════
+//  CURSOR
+// ══════════════════════════════════════════════════════
+const $cur = document.getElementById('cursor'), $ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove',e=>{
+  $cur.style.left=e.clientX+'px'; $cur.style.top=e.clientY+'px';
+  setTimeout(()=>{ $ring.style.left=e.clientX+'px'; $ring.style.top=e.clientY+'px'; },85);
+});
+
+// ══════════════════════════════════════════════════════
+//  SCROLL REVEAL
+// ══════════════════════════════════════════════════════
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const sibs=[...e.target.parentElement.querySelectorAll('.reveal:not(.visible)')];
+      setTimeout(()=>e.target.classList.add('visible'),sibs.indexOf(e.target)*80);
+      revObs.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+function observeReveals(){ document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el)); }
+
+// ══════════════════════════════════════════════════════
+//  LIGHTBOX
+// ══════════════════════════════════════════════════════
+function openLightbox(d){
+  if(!d.img) return;
+  document.getElementById('lb-img').src=d.img;
+  document.getElementById('lb-title').textContent=d.title;
+  document.getElementById('lb-cat').textContent=d.cat+(d.client?' · '+d.client:'');
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+document.getElementById('lightbox').onclick=e=>{ if(e.target.id==='lightbox') closeLightbox(); };
+
+// ══════════════════════════════════════════════════════
+//  ORDER MODAL
+// ══════════════════════════════════════════════════════
+let lastOrder = null;
+function openOrder(svcId){
+  oStep=0; orderServiceId=svcId||null;
+  document.querySelectorAll('.order-page').forEach((p,i)=>p.classList.toggle('active',i===0));
+  updateOrderSteps(0);
+  if(svcId){ selectService(svcId); }
+  document.getElementById('orderOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeOrder(){
+  document.getElementById('orderOverlay').classList.remove('open');
+  document.body.style.overflow='';
+  // reset
+  setTimeout(()=>{
+    oStep=0;
+    document.querySelectorAll('.svc-sel-card').forEach(c=>c.classList.remove('selected'));
+    document.querySelectorAll('.order-page').forEach((p,i)=>p.classList.toggle('active',i===0));
+    updateOrderSteps(0);
+    ['oNotes','oName','oPhone','oEmail','oDeadline'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+    document.getElementById('oMsg').textContent='';
+  },300);
+}
+function selectService(id){
+  orderServiceId=id;
+  document.querySelectorAll('.svc-sel-card').forEach(c=>c.classList.remove('selected'));
+  const el=document.getElementById('ssc-'+id);
+  if(el) el.classList.add('selected');
+}
+function orderNext(step){
+  if(step===1 && !orderServiceId){ alert('Please select a service first.'); return; }
+  if(step===2){
+    const n=document.getElementById('oName').value.trim();
+    const ph=document.getElementById('oPhone').value.trim();
+    if(!n||!ph){ document.getElementById('oMsg').style.color='#e74c3c'; document.getElementById('oMsg').textContent='Name and phone are required.'; return; }
+    // build summary
+    const svc=S.services.find(s=>s.id===orderServiceId);
+    document.getElementById('orderSummary').innerHTML = `
+      <div class="order-sum-row"><span>Service</span><span>${svc?svc.name:'—'}</span></div>
+      <div class="order-sum-row"><span>Price</span><span>${svc?'From '+svc.price:'—'}</span></div>
+      <div class="order-sum-row"><span>Delivery</span><span>${svc?svc.delivery:'—'}</span></div>
+      <div class="order-sum-row"><span>Client</span><span>${n}</span></div>
+      <div class="order-sum-row"><span>Contact</span><span>${ph}</span></div>
+    `;
+  }
+  document.getElementById('oMsg').textContent='';
+  document.querySelectorAll('.order-page').forEach((p,i)=>p.classList.toggle('active',i===step));
+  updateOrderSteps(step);
+  oStep=step;
+}
+function updateOrderSteps(s){
+  document.querySelectorAll('.order-step').forEach((el,i)=>{
+    el.classList.remove('active','done');
+    if(i===s) el.classList.add('active');
+    if(i<s) el.classList.add('done');
+  });
+}
+function placeOrder(){
+  const svc=S.services.find(s=>s.id===orderServiceId);
+  const name=document.getElementById('oName').value.trim();
+  const phone=document.getElementById('oPhone').value.trim();
+  const email=document.getElementById('oEmail').value.trim();
+  const notes=document.getElementById('oNotes').value.trim();
+  const deadline=document.getElementById('oDeadline').value.trim();
+  const contact=document.getElementById('oContact').value;
+  const order={
+    id:'ORD-'+Date.now().toString().slice(-5),
+    service:svc?svc.name:'Custom',price:svc?svc.price:'TBD',
+    name,phone,email,notes,deadline,contact,status:'pending',
+    date:new Date().toLocaleDateString()
+  };
+  S.orders.unshift(order);
+  lastOrder=order;
+  document.getElementById('orderSuccessMsg').textContent =
+    `Thank you ${name}! Your order #${order.id} for "${order.service}" has been received. Mohamed will contact you via ${contact==='whatsapp'?'WhatsApp':'email'} within 24 hours.`;
+  document.querySelectorAll('.order-page').forEach((p,i)=>p.classList.toggle('active',i===3));
+  updateOrderSteps(3);
+}
+function openWhatsApp(){
+  const c=S.contact.wa;
+  if(!c){ alert('WhatsApp number not configured.'); return; }
+  const o=lastOrder;
+  const msg=encodeURIComponent(`Hi Mohamed! I placed an order on your portfolio.\n\n*Order ID:* ${o?o.id:''}\n*Service:* ${o?o.service:''}\n*My Name:* ${o?o.name:''}\n\nPlease confirm my order. Thank you!`);
+  window.open(`https://wa.me/${c}?text=${msg}`,'_blank');
+}
+
+// ══════════════════════════════════════════════════════
+//  ADMIN
+// ══════════════════════════════════════════════════════
+function openAdmin(){
+  document.getElementById('adminOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeAdmin(){
+  document.getElementById('adminOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('adminOverlay').onclick=e=>{ if(e.target.id==='adminOverlay') closeAdmin(); };
+
+function doAdmLogin(){
+  if(document.getElementById('admPass').value===PASS){
+    document.getElementById('admLogin').style.display='none';
+    document.getElementById('admDash').classList.add('active');
+    syncAdminFields(); renderAdmDesigns(); renderAdmServices(); renderAdmSkills(); renderAdmExp(); renderAdmEdu(); renderAdmOrders();
+  } else {
+    document.getElementById('admErr').textContent='Incorrect password.';
+    document.getElementById('admPass').value='';
+  }
+}
+function admTab(btn,pane){
+  document.querySelectorAll('.adm-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.adm-pane').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('adm-'+pane).classList.add('active');
+  if(pane==='orders') renderAdmOrders();
+}
+function syncAdminFields(){
+  const p=S.profile,c=S.contact;
+  ['pName','pTagline','pBadge','pDesc','pYears','pProjects','pClients','pTools','pAbout'].forEach(id=>{
+    const key=id.slice(1); const el=document.getElementById(id);
+    if(el) el.value = p[key.charAt(0).toLowerCase()+key.slice(1)] || p[key] || '';
+  });
+  Object.assign({},{'pName':'name','pTagline':'tagline','pBadge':'badge','pDesc':'desc','pYears':'years','pProjects':'projects','pClients':'clients','pTools':'tools','pAbout':'about'});
+  document.getElementById('pName').value=p.name;
+  document.getElementById('pTagline').value=p.tagline;
+  document.getElementById('pBadge').value=p.badge;
+  document.getElementById('pDesc').value=p.desc;
+  document.getElementById('pYears').value=p.years;
+  document.getElementById('pProjects').value=p.projects;
+  document.getElementById('pClients').value=p.clients;
+  document.getElementById('pTools').value=p.tools;
+  document.getElementById('pAbout').value=p.about;
+  document.getElementById('cEmail').value=c.email;
+  document.getElementById('cPhone1').value=c.phone1;
+  document.getElementById('cPhone2').value=c.phone2;
+  document.getElementById('cLocation').value=c.location;
+  document.getElementById('cWA').value=c.wa;
+  document.getElementById('cIG').value=c.ig;
+  document.getElementById('cLI').value=c.li;
+  document.getElementById('cFB').value=c.fb||'';
+  document.getElementById('cAddress').value=c.address||'';
+}
+function saveProfile(){
+  S.profile = {
+    ...S.profile,
+    name:document.getElementById('pName').value,
+    tagline:document.getElementById('pTagline').value,
+    badge:document.getElementById('pBadge').value,
+    desc:document.getElementById('pDesc').value,
+    years:document.getElementById('pYears').value,
+    projects:document.getElementById('pProjects').value,
+    clients:document.getElementById('pClients').value,
+    tools:document.getElementById('pTools').value,
+    about:document.getElementById('pAbout').value,
+  };
+  if(newAvatarImg) S.profile.avatar=newAvatarImg;
+  renderProfile();
+  showMsg('profileMsg','✓ Profile updated!','var(--accent)');
+}
+function saveContact(){
+  S.contact={
+    email:document.getElementById('cEmail').value,
+    phone1:document.getElementById('cPhone1').value,
+    phone2:document.getElementById('cPhone2').value,
+    location:document.getElementById('cLocation').value,
+    wa:document.getElementById('cWA').value,
+    ig:document.getElementById('cIG').value,
+    li:document.getElementById('cLI').value,
+    fb:document.getElementById('cFB').value,
+    address:document.getElementById('cAddress').value
+  };
+  renderContact(); renderProfile();
+  showMsg('contactMsg','✓ Contact info updated!','var(--accent)');
+}
+
+// ── Avatar ──
+function handleAvatar(input){
+  const f=input.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=e=>{
+    newAvatarImg=e.target.result;
+    document.getElementById('avatarPreview').innerHTML=`<img src="${newAvatarImg}" class="prev-thumb"/>`;
+    document.getElementById('avatarDZText').innerHTML=`<strong style="color:var(--accent)">${f.name}</strong> selected`;
+  }; r.readAsDataURL(f);
+}
+
+// ── Designs ──
+function handleDesignFile(input){
+  const f=input.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=e=>{
+    newDesignImg=e.target.result;
+    document.getElementById('designPreview').innerHTML=`<img src="${newDesignImg}" class="prev-thumb"/>`;
+    document.getElementById('designDZText').innerHTML=`<strong style="color:var(--accent)">${f.name}</strong>`;
+  }; r.readAsDataURL(f);
+}
+['designDZ','avatarDZ'].forEach(id=>{
+  const dz=document.getElementById(id);
+  if(!dz) return;
+  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('dz-over')});
+  dz.addEventListener('dragleave',()=>dz.classList.remove('dz-over'));
+  dz.addEventListener('drop',e=>{
+    e.preventDefault(); dz.classList.remove('dz-over');
+    const f=e.dataTransfer.files[0];
+    if(f&&f.type.startsWith('image/')){
+      const inp=dz.querySelector('input[type=file]');
+      const dt=new DataTransfer(); dt.items.add(f); inp.files=dt.files;
+      if(id==='designDZ') handleDesignFile(inp); else handleAvatar(inp);
+    }
+  });
+});
+function addDesign(){
+  const title=document.getElementById('dTitle').value.trim();
+  if(!title){showMsg('designMsg','Please enter a title.','#e74c3c');return;}
+  if(!newDesignImg){showMsg('designMsg','Please upload an image.','#e74c3c');return;}
+  S.designs.push({id:Date.now(),title,cat:document.getElementById('dCat').value,tools:document.getElementById('dTools').value,client:document.getElementById('dClient').value,desc:document.getElementById('dDesc').value,img:newDesignImg,visible:true});
+  newDesignImg=null;
+  ['dTitle','dTools','dClient','dDesc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('designPreview').innerHTML='';
+  document.getElementById('designDZText').innerHTML='<strong>Click or drag</strong> to upload design image';
+  document.getElementById('designImg'+'').value='';
+  renderPortfolio(); renderAdmDesigns();
+  showMsg('designMsg','✓ Design added!','var(--accent)');
+}
+function renderAdmDesigns(){
+  const g=document.getElementById('admDesignsGrid');
+  if(!S.designs.length){g.innerHTML='<div class="no-data">No designs yet.</div>';return;}
+  g.innerHTML=S.designs.map(d=>`
+    <div class="dm-card">
+      ${d.img ? `<div class="dm-thumb"><img src="${d.img}" alt="${d.title}"/></div>` : `<div class="dm-ph">🎨</div>`}
+      <div class="dm-body">
+        <div class="dm-title">${d.title}</div>
+        <div class="dm-cat">${d.cat}</div>
+        <div class="dm-actions">
+          <button class="dm-btn tog" onclick="toggleDesign(${d.id})">${d.visible?'Hide':'Show'}</button>
+          <button class="dm-btn del" onclick="deleteDesign(${d.id})">Del</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function toggleDesign(id){ const d=S.designs.find(x=>x.id===id); if(d){d.visible=!d.visible;renderPortfolio();renderAdmDesigns();} }
+function deleteDesign(id){ if(!confirm('Delete this design?')) return; S.designs=S.designs.filter(x=>x.id!==id); renderPortfolio(); renderAdmDesigns(); }
+
+// ── Services ──
+function addService(){
+  const n=document.getElementById('sName').value.trim();
+  if(!n){showMsg('serviceMsg','Enter a service name.','#e74c3c');return;}
+  S.services.push({id:Date.now(),name:n,icon:document.getElementById('sIcon').value||'🎨',price:document.getElementById('sPrice').value,delivery:document.getElementById('sDelivery').value,desc:document.getElementById('sDesc').value});
+  ['sName','sIcon','sPrice','sDelivery','sDesc'].forEach(id=>document.getElementById(id).value='');
+  renderServices(); renderAdmServices();
+  showMsg('serviceMsg','✓ Service added!','var(--accent)');
+}
+function renderAdmServices(){
+  const el=document.getElementById('admSvcList');
+  if(!S.services.length){el.innerHTML='<div class="no-data">No services.</div>';return;}
+  el.innerHTML=S.services.map(s=>`
+    <div class="sm-item">
+      <div class="sm-item-info"><div class="sm-item-name">${s.icon} ${s.name}</div><div class="sm-item-price">${s.price}</div></div>
+      <div class="sm-item-actions"><button class="dm-btn del" onclick="deleteSvc(${s.id})">Delete</button></div>
+    </div>`).join('');
+}
+function deleteSvc(id){ if(!confirm('Delete service?')) return; S.services=S.services.filter(x=>x.id!==id); renderServices(); renderAdmServices(); }
+
+// ── Skills ──
+function addSkill(){
+  const n=document.getElementById('skName').value.trim();
+  const p=parseInt(document.getElementById('skPct').value)||50;
+  if(!n){showMsg('skillMsg','Enter a skill name.','#e74c3c');return;}
+  S.skills.push({id:Date.now(),name:n,pct:p,level:document.getElementById('skLevel').value||'Proficient',group:document.getElementById('skGroup').value||'Other'});
+  ['skName','skPct','skLevel','skGroup'].forEach(id=>document.getElementById(id).value='');
+  renderSkills(); renderAdmSkills();
+  showMsg('skillMsg','✓ Skill added!','var(--accent)');
+}
+function renderAdmSkills(){
+  const el=document.getElementById('admSkillList');
+  if(!S.skills.length){el.innerHTML='<div class="no-data">No skills.</div>';return;}
+  el.innerHTML=S.skills.map(s=>`
+    <div class="sm-item">
+      <div class="sm-item-info"><div class="sm-item-name">${s.name}</div><div class="sm-item-price">${s.group} · ${s.level} · ${s.pct}%</div></div>
+      <div class="sm-item-actions"><button class="dm-btn del" onclick="deleteSkill(${s.id})">Delete</button></div>
+    </div>`).join('');
+}
+function deleteSkill(id){ if(!confirm('Delete skill?')) return; S.skills=S.skills.filter(x=>x.id!==id); renderSkills(); renderAdmSkills(); }
+
+// ── Experience ──
+function addExp(){
+  const r=document.getElementById('exRole').value.trim();
+  if(!r){showMsg('expMsg','Enter a role.','#e74c3c');return;}
+  S.experience.push({id:Date.now(),role:r,company:document.getElementById('exCompany').value,date:document.getElementById('exDate').value,location:document.getElementById('exLocation').value,bullets:document.getElementById('exBullets').value});
+  ['exRole','exCompany','exDate','exLocation','exBullets'].forEach(id=>document.getElementById(id).value='');
+  renderExperience(); renderAdmExp();
+  showMsg('expMsg','✓ Experience added!','var(--accent)');
+}
+function renderAdmExp(){
+  const el=document.getElementById('admExpList');
+  if(!S.experience.length){el.innerHTML='<div class="no-data">No experience entries.</div>';return;}
+  el.innerHTML=S.experience.map(e=>`
+    <div class="sm-item">
+      <div class="sm-item-info"><div class="sm-item-name">${e.role}</div><div class="sm-item-price">${e.company} · ${e.date}</div></div>
+      <div class="sm-item-actions"><button class="dm-btn del" onclick="deleteExp(${e.id})">Delete</button></div>
+    </div>`).join('');
+}
+function deleteExp(id){ if(!confirm('Delete?')) return; S.experience=S.experience.filter(x=>x.id!==id); renderExperience(); renderAdmExp(); }
+
+// ── Education ──
+function addEdu(){
+  const d=document.getElementById('edDeg').value.trim();
+  if(!d){showMsg('eduMsg','Enter a degree/certificate name.','#e74c3c');return;}
+  S.education.push({id:Date.now(),deg:d,org:document.getElementById('edOrg').value,year:document.getElementById('edYear').value});
+  ['edDeg','edOrg','edYear'].forEach(id=>document.getElementById(id).value='');
+  renderEducation(); renderAdmEdu();
+  showMsg('eduMsg','✓ Added!','var(--accent)');
+}
+function renderAdmEdu(){
+  const el=document.getElementById('admEduList');
+  if(!S.education.length){el.innerHTML='<div class="no-data">No entries.</div>';return;}
+  el.innerHTML=S.education.map(e=>`
+    <div class="sm-item">
+      <div class="sm-item-info"><div class="sm-item-name">${e.deg}</div><div class="sm-item-price">${e.org} · ${e.year}</div></div>
+      <div class="sm-item-actions"><button class="dm-btn del" onclick="deleteEdu(${e.id})">Delete</button></div>
+    </div>`).join('');
+}
+function deleteEdu(id){ if(!confirm('Delete?')) return; S.education=S.education.filter(x=>x.id!==id); renderEducation(); renderAdmEdu(); }
+
+// ── Orders ──
+function renderAdmOrders(){
+  const el=document.getElementById('ordersList');
+  if(!S.orders.length){el.innerHTML='<div class="no-data">No orders yet. Orders placed through the website will appear here.</div>';return;}
+  el.innerHTML=S.orders.map(o=>`
+    <div class="order-item">
+      <div class="order-head">
+        <div>
+          <div class="order-id">#${o.id} · ${o.date}</div>
+          <div style="font-weight:500;margin-top:.2rem">${o.name} · ${o.phone}</div>
+        </div>
+        <span class="order-status ${o.status}">${o.status}</span>
+      </div>
+      <div class="order-body">
+        <strong>Service:</strong> ${o.service} (${o.price})<br>
+        ${o.email?`<strong>Email:</strong> ${o.email}<br>`:''}
+        ${o.deadline?`<strong>Deadline:</strong> ${o.deadline}<br>`:''}
+        ${o.notes?`<strong>Notes:</strong> ${o.notes}`:''}
+      </div>
+      <div class="order-footer">
+        <select class="status-sel" onchange="updateOrderStatus('${o.id}',this.value)">
+          <option value="pending" ${o.status==='pending'?'selected':''}>Pending</option>
+          <option value="inprogress" ${o.status==='inprogress'?'selected':''}>In Progress</option>
+          <option value="done" ${o.status==='done'?'selected':''}>Done</option>
+        </select>
+        ${S.contact.wa?`<a href="https://wa.me/${S.contact.wa}?text=${encodeURIComponent('Hi '+o.name+'! Your order #'+o.id+' for '+o.service+' is being processed.')}" target="_blank" class="dm-btn tog" style="text-decoration:none;padding:.38rem .8rem;font-size:.68rem">Reply on WA</a>`:''}
+        <button class="dm-btn del" onclick="deleteOrder('${o.id}')">Delete</button>
+      </div>
+    </div>`).join('');
+}
+function updateOrderStatus(id,status){ const o=S.orders.find(x=>x.id===id); if(o){o.status=status; renderAdmOrders();} }
+function deleteOrder(id){ if(!confirm('Delete order?')) return; S.orders=S.orders.filter(x=>x.id!==id); renderAdmOrders(); }
+
+function showMsg(id,text,color){ const el=document.getElementById(id); if(!el) return; el.style.color=color; el.textContent=text; setTimeout(()=>el.textContent='',3500); }
+
+// ══════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════
+renderAll();
+observeReveals();
+</script>
+</body>
+</html>
